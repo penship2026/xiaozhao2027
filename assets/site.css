@@ -1,0 +1,610 @@
+/* =====================================================================
+   2027届校招信息站 - 全站样式（PC / 移动端 / 微信双适配）
+   结构：变量 → 基础 → 组件（卡片/表格/表单/徽章）→ 页面模块 → 移动端
+   ===================================================================== */
+
+/* ===== 1. 设计变量 ===== */
+:root{
+  --primary:#1677ff; --primary-dark:#0958d9; --bg:#f5f7fa; --card:#ffffff;
+  --text:#1f2329; --text-sub:#646a73; --border:#e5e6eb;
+  --soe:#1677ff; --big:#00b96b; --warn:#fa8c16; --danger:#f53f3f; --radius:12px;
+  --grad-main:linear-gradient(135deg,#1677ff,#36cfc9);
+  --grad-soft:linear-gradient(135deg,#eaf2ff,#e6faf0);
+  --shadow-sm:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.07);
+  --shadow-md:0 6px 20px rgba(22,119,255,.10);
+}
+
+/* ===== 2. 基础 ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+.muted{color:#9aa0a6}
+.lnk{white-space:nowrap}
+.lnk.ana{color:var(--primary-dark)}
+
+/* ===== 3. 通用组件 ===== */
+/* 3.1 卡片：白底 + 边框 + 圆角 + 轻阴影（各组件在此基础上叠加自身样式） */
+.kpi-card,.daily-card,.chart-card,.notes-card,.rec-block,.filter-bar,.table-wrap,.ana-article{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+/* 3.2 信息卡：左侧色条 + 纵向布局（分析页头部信息 / 推荐说明共用） */
+.am-item,.ri-item{border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:10px;
+  padding:10px 14px;display:flex;flex-direction:column;gap:3px;box-shadow:var(--shadow-sm)}
+/* 3.3 表单控件：统一边框 / 圆角 / 底色 */
+.f,.btn-ghost,.p-sel,.pg-btn,.nav-date select{
+  border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text)}
+
+/* ===== 4. 顶部导航 ===== */
+.topbar{position:sticky;top:0;z-index:100;background:#fff;
+  border-bottom:1px solid var(--border);box-shadow:var(--shadow-sm);
+  display:flex;align-items:center;justify-content:space-between;padding:0 20px;height:56px;gap:10px}
+.brand{font-size:20px;font-weight:800;color:var(--primary-dark);display:flex;align-items:center;gap:9px;white-space:nowrap;letter-spacing:.5px}
+.brand .logo{width:30px;height:30px;border-radius:9px;background:var(--grad-main);
+  display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:800;
+  box-shadow:0 3px 8px rgba(22,119,255,.32)}
+.brand .logo svg{width:78%;height:78%;display:block}
+.topbar nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.topbar nav a{color:var(--text-sub);padding:6px 12px;border-radius:8px;font-size:14px;white-space:nowrap;
+  transition:background .15s,color .15s}
+.topbar nav a:hover{background:#eaf2ff;color:var(--primary);text-decoration:none}
+.topbar nav a.cur,.topbar nav a.active{background:var(--grad-soft);color:var(--primary-dark);font-weight:600;
+  box-shadow:inset 0 0 0 1px #cfe3ff}
+.nav-date{margin-left:6px;font-size:13px;color:var(--text-sub);border-left:1px solid var(--border);
+  padding-left:12px;display:flex;align-items:center;gap:4px}
+.nav-date select{padding:5px 8px;font-size:13px;min-height:34px}
+#nav-toggle{display:none;background:none;border:1px solid var(--border);border-radius:8px;font-size:18px;
+  width:40px;height:40px;cursor:pointer;color:var(--text)}
+
+/* ===== 5. 页面布局 ===== */
+main{max-width:1200px;margin:0 auto;padding:20px 16px 40px}
+/* 锚点滚动补偿：PC 顶部吸顶栏高 56px，锚点定位时标题不被遮挡（移动端在媒体查询内覆盖） */
+#overview,#dates,#charts,#daily,#recommend,.ana-sec{scroll-margin-top:76px}
+.ana-sec h2{scroll-margin-top:76px}
+.ana-article h3{scroll-margin-top:76px}
+/* 模块标题吸顶（PC 顶栏 56px；移动端媒体查询内覆盖为 48px 并差异化边距字号） */
+#overview>h2,#dates>h2,#charts>h2,#daily>h2,#recommend>h2,.ana-sec h2{
+  position:sticky;top:56px;z-index:80;background:#fff;box-shadow:0 1px 0 var(--border)}
+.section{margin-bottom:28px}
+.section>h2{font-size:22px;font-weight:700;margin:8px 0 14px;padding-left:12px;
+  border-left:4px solid transparent;
+  border-image:linear-gradient(180deg,#1677ff,#36cfc9) 1;border-radius:2px}
+.h2-desc{font-size:13px;font-weight:400;color:var(--text-sub);margin:-4px 0 14px;padding-left:12px}
+.rec-live{display:inline-flex;align-items:center;gap:6px;margin:-6px 0 14px 12px;padding:4px 10px;
+  font-size:12px;color:var(--primary);background:rgba(22,119,255,.07);border:1px solid rgba(22,119,255,.22);
+  border-radius:999px;font-weight:500;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;
+  text-overflow:ellipsis;vertical-align:middle}
+.rec-live::before{content:"";width:7px;height:7px;border-radius:50%;background:#16c24a;flex:none;
+  box-shadow:0 0 0 3px rgba(22,194,74,.18);animation:recLive 2s ease-in-out infinite}
+@keyframes recLive{0%,100%{opacity:1}50%{opacity:.55}}
+
+/* ===== 6. KPI ===== */
+.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.kpi-card{padding:16px;transition:transform .15s,box-shadow .15s}
+.kpi-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.kpi-num{display:flex;justify-content:space-between;align-items:baseline;width:100%}
+.kpi-val{font-size:32px;font-weight:800;line-height:1.2;
+  background:linear-gradient(135deg,var(--primary-dark),var(--primary) 60%,#36cfc9);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.kpi-link{text-decoration:none;display:inline-block;position:relative}
+.kpi-link:hover .kpi-val{text-decoration:underline}
+.kpi-link:hover::after{content:"查看单位汇总 ↗";position:absolute;left:0;bottom:-18px;
+  font-size:11px;font-weight:600;color:var(--primary);white-space:nowrap;
+  background:var(--card);padding:1px 8px;border-radius:8px;border:1px solid var(--border)}
+.kpi-label{font-size:14px;font-weight:600;margin-top:4px}
+.kpi-sub{font-size:12px;color:var(--text-sub);margin-top:2px}
+.kpi-pct{font-size:12px;font-weight:500;color:var(--primary);flex-shrink:0;
+  background:rgba(89,126,247,0.1);padding:2px 8px;border-radius:10px}
+.date-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.date-chip{background:#eaf2ff;color:var(--primary-dark);border-radius:20px;padding:4px 14px;
+  font-size:13px;font-weight:600}
+.date-chip a{color:inherit}
+
+/* ===== 7. 日期页面入口卡片 ===== */
+.daily-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.daily-card{padding:16px;display:flex;flex-direction:column;gap:8px;
+  transition:box-shadow .15s,transform .15s}
+.daily-card:hover{box-shadow:var(--shadow-md);border-color:var(--primary);transform:translateY(-2px)}
+.daily-card .d-title{font-size:17px;font-weight:800;color:var(--primary-dark)}
+.daily-card .d-sub{font-size:12.5px;color:var(--text-sub)}
+.daily-card .d-nums{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+.daily-card .d-nums b{color:var(--text)}
+.daily-card .d-enter{margin-top:2px;font-size:13px;font-weight:600}
+.daily-card.empty{background:#fafbfc;border-style:dashed}
+.daily-card.empty .d-title,.daily-card.empty .d-enter{color:var(--text-sub)}
+@media(min-width:768px){.daily-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ===== 8. 空数据提示 ===== */
+.empty-banner{background:#fff7e6;border:1px solid #ffe7ba;border-radius:var(--radius);padding:18px 20px;
+  margin:0 0 18px;display:flex;flex-direction:column;gap:6px}
+.empty-banner .eb-title{font-size:17px;font-weight:800;color:#ad6800}
+.empty-banner .eb-sub{font-size:13.5px;color:#874d00}
+.empty-banner code{background:#fff;border:1px solid #ffe7ba;border-radius:5px;padding:1px 6px;font-size:12.5px}
+tr.empty-row td{text-align:center;color:var(--text-sub);padding:32px 12px;font-size:14px}
+
+/* ===== 9. 图表 ===== */
+.chart-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.chart-card{padding:14px}
+.chart-title{font-size:15px;font-weight:700;margin-bottom:2px}
+.chart-sub{font-size:12px;color:var(--text-sub);margin-bottom:6px}
+.chart{width:100%;height:300px}
+.chart-fallback{display:none;font-size:13px;color:var(--text-sub);background:#fafafa;
+  border:1px dashed var(--border);border-radius:8px;padding:10px;white-space:pre-line}
+@media(min-width:768px){.chart-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.kpi-grid{grid-template-columns:repeat(6,1fr)}}
+
+/* ===== 10. 筛选 ===== */
+.filter-bar{padding:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.f{padding:8px 10px;font-size:14px;min-height:40px;transition:border-color .15s,box-shadow .15s}
+.f:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(22,119,255,.12)}
+.f-date-w{min-width:88px}
+.f-q{flex:1;min-width:180px}
+.btn-ghost{padding:8px 14px;cursor:pointer;font-size:14px;min-height:40px;color:var(--text-sub);transition:all .15s}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary);background:#f5f9ff}
+.f-count{font-size:13px;color:var(--text-sub)}
+
+/* ===== 11. 表格（PC 形态） ===== */
+.table-wrap{overflow:visible}
+table{border-collapse:collapse;width:100%;min-width:960px;font-size:13.5px}
+/* 岗位表固定布局：列宽严格按 colgroup 分配，长文本在列内折行，杜绝表头/链接截断 */
+#jobs{table-layout:fixed}
+#jobs td{overflow-wrap:break-word}
+thead th{background:linear-gradient(180deg,#f8fafc,#eef4ff);color:var(--text-sub);font-weight:600;
+  text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td{padding:9px 12px;border-bottom:1px solid #f0f1f3;vertical-align:top}
+tbody tr:hover{background:#f5f9ff}
+tbody tr.hide{display:none}
+/* 徽章 / 标签 */
+.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;white-space:nowrap;font-weight:500}
+.tag-soe{background:#eaf2ff;color:var(--primary-dark)}
+.tag-big{background:#e6faf0;color:#00965e}
+.tag-foreign{background:#fff3e0;color:#e65100}
+.tag-local{background:#f3e5f5;color:#7b1fa2}
+.tag-other{background:#f5f5f5;color:#666}
+.tag-dir{background:#f0f1f3;color:var(--text-sub)}
+.days{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:12px;font-size:11.5px;font-weight:600}
+.days-hot{background:#fff1f0;color:var(--danger)}
+.days-warm{background:#fff7e6;color:var(--warn)}
+.days-ok{background:#eaf2ff;color:var(--primary)}
+.days-done{background:#f0f1f3;color:#9aa0a6}
+/* 列类 */
+.c-company{font-weight:600}
+.c-company a.c-co-link{color:inherit;text-decoration:none;border-bottom:1px dashed transparent}
+.c-company a.c-co-link:hover{color:var(--primary);border-bottom-color:var(--primary)}
+.c-date,.c-ddl{white-space:nowrap}
+.c-title{overflow-wrap:break-word}
+.c-src{white-space:normal;overflow-wrap:break-word;word-break:break-word}
+#jobs .c-src .lnk{white-space:normal;overflow-wrap:break-word;word-break:break-all}
+.c-reason{max-width:320px}
+/* 列表内时间字段：列宽至少完整显示一个日期 yyyy-mm-dd（10 字符），时间本身不换行 */
+.c-date,.c-ddl,.c-pub{min-width:84px}
+#jobs .c-pub,.c-date{white-space:nowrap}
+/* 网申截止：日期单行完整；剩余天数独立一行小字、不换行 */
+#jobs .c-ddl{min-width:96px;white-space:normal}
+#jobs .c-ddl .ddl-date{display:block;white-space:normal;font-size:12.5px;line-height:1.45}
+#jobs .c-ddl .ddl-date .ddl-d{white-space:nowrap}   /* 日期 yyyy-mm-dd 本身不换行 */
+#jobs .c-ddl .ddl-date .ddl-note{display:block;white-space:normal;font-size:11px;color:var(--text-sub);overflow-wrap:break-word;word-break:break-word}
+#jobs .c-ddl .ddl-left{display:block;white-space:nowrap;margin-top:1px;line-height:1.35}
+#jobs .c-ddl .ddl-left .days{margin-left:0;font-size:11px;padding:0 6px}
+/* 岗位表固定布局下列宽下限（10 列：收录日期/板块/公司名称/岗位名称/方向/工作地点/学历/网申截止/来源/适配分析） */
+#jobs thead tr th:nth-child(2),#jobs tbody tr td:nth-child(2){min-width:56px}
+#jobs thead tr th:nth-child(3),#jobs tbody tr td:nth-child(3){min-width:96px}
+#jobs thead tr th:nth-child(5),#jobs tbody tr td:nth-child(5){min-width:72px}
+#jobs thead tr th:nth-child(7),#jobs tbody tr td:nth-child(7){min-width:60px}
+#jobs thead tr th:nth-child(8),#jobs tbody tr td:nth-child(8){min-width:96px}
+#jobs thead tr th:nth-child(9),#jobs tbody tr td:nth-child(9){min-width:64px}
+#jobs thead tr th:nth-child(10),#jobs tbody tr td:nth-child(10){min-width:96px}
+/* 10 列：有 min-width 的列固定下限，公司名称列弹性分配剩余空间 */
+/* 卡片模式（移动端/微信端，#jobs 为 display:block 时由 JS 加 .card-mode）：
+   截止日期与剩余天数同行显示，日期后竖线分隔；PC 表格模式保持两行 */
+body.card-mode #jobs .c-ddl .ddl-left{display:inline-block;margin-top:0;margin-left:0}
+body.card-mode #jobs .c-ddl .ddl-left::before{content:"｜";color:#c3c8cf;margin-right:3px;font-size:11px}
+body.card-mode #jobs .c-ddl .ddl-left .days{margin-left:0;padding:0 5px;font-size:10.5px}
+#jobs .c-loc{white-space:normal}
+/* 全局：岗位列表所有单元格内容溢出时自动换行（日期/标签等短字段不受影响） */
+#jobs td{overflow-wrap:break-word;word-break:break-word}
+#jobs td .lnk{white-space:normal;overflow-wrap:break-word;word-break:break-all}
+/* PC：列表内容溢出不做省略，改用换行完整展示（截止列为日期+剩余天数两行结构，见上） */
+@media(min-width:768px){
+  #jobs .c-src{white-space:normal;max-width:none;overflow-wrap:break-word}
+  #jobs td,#jobs th{overflow-wrap:break-word}
+  /* 岗位列表模块吸顶：筛选栏 + 表头固定，仅数据滚动；模块滚出后整体滚动（top 由 JS 按顶栏/标题高度实时设置） */
+  .filter-bar{position:sticky;top:56px;z-index:90;background:#fff;
+    box-shadow:0 1px 0 var(--border),0 6px 16px rgba(30,64,175,.08)}
+  #jobs thead th{position:sticky;top:114px;z-index:85}
+  /* 吸顶的模块标题（首页/每日页）同样全不透明，避免数据透出 */
+  #overview>h2,#dates>h2,#charts>h2,#daily>h2,#recommend>h2,.ana-sec h2{background:#fff}
+  /* 分页器吸附滚动区底部（PC）：始终可见于 iframe/页面视口底部，翻页后 JS 回到第一行 */
+  .pager{position:sticky;bottom:0;z-index:85;background:#fff;
+    box-shadow:0 -1px 0 var(--border),0 -6px 16px rgba(30,64,175,.08)}
+  /* iframe 嵌入态（首页岗位列表）满高布局：筛选栏固定顶、分页器固定底、表格中部滚动 */
+  body[data-frame-id] #daily{display:flex;flex-direction:column;height:calc(100vh - 60px)}
+  body[data-frame-id] .filter-bar{position:static;flex-shrink:0}
+  body[data-frame-id] .table-wrap{flex:1;overflow:auto;min-height:180px}
+  body[data-frame-id] #jobs thead th{position:sticky;top:0;z-index:85}
+  body[data-frame-id] .pager{position:static;flex-shrink:0;border-radius:0 0 var(--radius) var(--radius)}
+  /* PC 端：岗位名称/方向/工作地点固定宽度，公司名称列弹性分配剩余空间 */
+  #jobs thead tr th:nth-child(4),#jobs tbody tr td:nth-child(4){width:140px}
+  #jobs thead tr th:nth-child(5),#jobs tbody tr td:nth-child(5){width:132px}
+  #jobs thead tr th:nth-child(5) .tag,#jobs tbody tr td:nth-child(5) .tag{max-width:100%;white-space:normal;overflow-wrap:break-word;word-break:break-all}
+  #jobs thead tr th:nth-child(6),#jobs tbody tr td:nth-child(6){width:90px}
+}
+
+/* ===== 12. 分页 ===== */
+
+/* 回到首行浮动按钮（岗位数据列表滚动时显示，点击回到第一行） */
+.go-top{position:fixed;right:18px;bottom:18px;z-index:150;width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--border);background:#fff;color:var(--primary);font-size:0;
+  box-shadow:var(--shadow-md);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);
+  transition:opacity .2s,transform .2s,visibility .2s;display:flex;align-items:center;justify-content:center}
+.go-top svg{width:18px;height:18px;display:block}
+.go-top.show{opacity:1;visibility:visible;transform:none}
+.go-top:hover{background:var(--grad-soft);border-color:#cfe3ff}
+@media(max-width:767px){.go-top{right:14px;bottom:78px;width:38px;height:38px}}
+.pager{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end;
+  background:var(--card);border:1px solid var(--border);border-top:none;
+  border-radius:0 0 var(--radius) var(--radius);padding:10px 14px;font-size:13px;color:var(--text-sub)}
+.pager .p-sel{padding:6px 8px;font-size:13px;min-height:34px}
+.pg-btn{padding:6px 14px;cursor:pointer;font-size:13px;transition:all .15s}
+.pg-btn:hover:not([disabled]){border-color:var(--primary);color:#fff;background:var(--grad-main)}
+.pg-btn[disabled]{opacity:.45;cursor:not-allowed}
+.p-pages{font-weight:600;color:var(--text)}
+
+/* ===== 13. 适配分析独立页面 ===== */
+.ana-article{padding:22px 26px;font-size:15px;line-height:1.85}
+.ana-article h1{font-size:22px;margin:0 0 14px;
+  background:linear-gradient(135deg,var(--primary-dark),#36cfc9);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.ana-article h2{font-size:18px;margin:26px 0 10px;padding-left:10px;border-left:4px solid var(--primary);
+  color:var(--primary-dark)}
+.ana-article h3{font-size:16px;margin:20px 0 8px}
+.ana-article p{margin:8px 0}
+.ana-article ul,.ana-article ol{margin:8px 0;padding-left:22px}
+.ana-article li{margin:5px 0}
+.ana-article strong{color:var(--primary-dark)}
+.ana-article blockquote{background:#f7f8fa;border-left:4px solid var(--border);border-radius:0 8px 8px 0;
+  margin:10px 0;padding:10px 14px;color:var(--text-sub);font-size:14px}
+.ana-article code{background:#f0f1f3;border-radius:5px;padding:1px 6px;font-size:13px}
+.ana-article pre{background:#f7f8fa;border:1px solid var(--border);border-radius:8px;padding:12px;overflow-x:auto}
+.ana-article hr{border:none;border-top:1px solid var(--border);margin:20px 0}
+.ana-article .ana-table td:first-child{white-space:nowrap;font-weight:600}
+/* 岗位段详情：岗位信息表 / 适配分析表 / 总结条
+   岗位信息列与分析维度列统一宽度（覆盖最长字段名 7 字），多个岗位列宽保持一致 */
+.jd-info td.f-name,.jd-info th.f-name,.jd-ana td.f-name,.jd-ana th.f-name{
+  width:130px;min-width:130px;white-space:nowrap;color:var(--primary-dark);
+  background:#f2f6fc;vertical-align:top}
+.jd-ana-title{font-size:15px;font-weight:700;color:var(--primary-dark);margin:14px 0 8px;padding-left:10px;border-left:3px solid var(--primary)}
+.jd-extra{font-size:13px;color:var(--text-sub);margin-top:8px;padding:8px 12px;background:#fafbfc;border-radius:8px}
+/* 分析页头部元信息行（分析日期 / 信息来源 / 网申时间）：紧凑行式，非卡片 */
+.ana-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;margin:0 0 14px;
+  padding:9px 2px;border-top:1px dashed rgba(0,0,0,.14);border-bottom:1px dashed rgba(0,0,0,.14)}
+/* 信息来源前与分析日期分隔（独占分隔线） */
+.ana-meta .am-src{margin-top:6px;padding-top:8px;border-top:1px dashed rgba(0,0,0,.12);width:100%}
+/* 岗位适配总结：通栏条幅样式（占满整行） */
+.job-summary{display:flex;align-items:center;gap:10px;width:100%;
+  background:linear-gradient(135deg,#eaf2ff,#e6faf0);border:1px solid #cfe3ff;
+  border-left:4px solid var(--primary);border-radius:10px;padding:10px 14px;margin:0 0 12px;
+  font-size:13.5px;line-height:1.5}
+.job-summary .js-label{font-weight:700;color:var(--primary-dark);flex:none}
+.job-summary .js-txt{flex:1;color:var(--text)}
+.am-item{display:flex;flex-direction:row;align-items:baseline;gap:6px;background:none;border:none;border-radius:0;
+  padding:0;margin:0;min-width:0;box-shadow:none}
+.am-item .am-label{font-size:12px;font-weight:600;color:var(--text-sub);flex:none;line-height:1.6}
+.am-item .am-value{font-size:13.5px;line-height:1.5;color:var(--text);font-weight:600;min-width:0}
+.am-item.am-danger .am-value{color:var(--danger);font-weight:700}
+.am-item.am-full .am-value{color:var(--text-sub);flex:1}
+/* 信息来源：移动端独占一行、单行不换行，过长省略；PC 与其余项同行压缩 */
+.am-item.am-src{flex:1 1 auto;min-width:0;max-width:100%}
+.am-item.am-src .am-value{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.am-src-link{color:var(--primary);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.am-src-link:hover{color:var(--primary-dark);text-decoration:underline}
+@media(max-width:767px){.am-item.am-src{flex:1 1 100%;order:99}}
+@media(min-width:768px){
+  .ana-meta{gap:4px 0}
+  .ana-meta .am-item:not(.am-src):not(:first-child){border-left:1px solid var(--border);padding-left:22px;margin-left:2px}
+}
+
+/* ===== 14. 本科推荐 ===== */
+.rec-banner{background:linear-gradient(135deg,#eaf2ff,#e6faf0);border:1px solid #cfe3ff;
+  border-radius:var(--radius);padding:14px 16px;margin-bottom:14px;font-size:14px;box-shadow:var(--shadow-sm)}
+.rec-banner b{color:var(--primary-dark)}
+/* 推荐说明：结构化信息卡 */
+.rec-info{display:grid;grid-template-columns:1fr;gap:10px}
+.ri-item{background:var(--card)}
+.ri-item .ri-tag{font-weight:800;font-size:13.5px;color:var(--primary-dark)}
+.ri-item .ri-txt{font-size:13px;line-height:1.55}
+.ri-full{border-left-color:var(--primary)}
+.ri-half{border-left-color:#36cfc9}
+.ri-a{border-left-color:var(--big)} .ri-b{border-left-color:var(--primary)}
+.ri-c{border-left-color:var(--warn)} .ri-d{border-left-color:var(--danger)}
+/* 4.1 投递优先级行动清单：结构化卡片（序号徽章 + 加粗标题 + 正文） */
+.prio-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.prio-item{display:flex;gap:12px;align-items:flex-start;background:var(--card);
+  border:1px solid var(--border);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow-sm)}
+.prio-no{flex:none;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--grad-main);color:#fff;font-weight:700;font-size:14px;margin-top:2px}
+.prio-body{flex:1;min-width:0}
+.prio-title{font-weight:700;font-size:14.5px;color:var(--text);margin-bottom:3px}
+.prio-desc{font-size:13px;line-height:1.6;color:var(--text)}
+.prio-desc strong,.prio-title strong{color:var(--primary-dark)}
+/* 个性化建议普通要点列表（4.4/4.5 等）：条目卡片 + 加粗高亮 */
+.tip-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tip-item{background:var(--card);border:1px solid var(--border);
+  border-left:3px solid var(--primary);border-radius:10px;padding:10px 12px 10px 14px;
+  font-size:13.5px;line-height:1.6;color:var(--text)}
+.tip-item strong{color:var(--primary-dark)}
+/* 岗位列表分析列：简短总结（单行省略，占满整行）+ 详情跳转（下方链接） */
+.ana-cell{display:block;max-width:100%}
+.ana-sum{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:12px;color:var(--text-sub);line-height:1.45}
+.ana-cell .lnk{display:inline-block;margin-top:3px;font-size:12px}
+/* PC 端：只显示详情跳转，隐藏总结文字 */
+@media(min-width:768px){
+  .ana-sum{display:none}
+  .ana-cell .lnk{margin-top:0}
+}
+@media(min-width:768px){
+  .rec-info{grid-template-columns:repeat(4,1fr)}
+  .ri-full{grid-column:1/-1}
+  .ri-half{grid-column:span 2}
+}
+.rec-block{padding:16px;margin-bottom:14px}
+.rec-date{font-size:13px;color:var(--text-sub);margin-bottom:10px;font-weight:600}
+.rec-group{border:1px solid var(--border);border-radius:var(--radius);margin:10px 0;overflow:hidden}
+.rec-group-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;padding:10px 14px;
+  font-size:15px;font-weight:800}
+.rec-group-title small{font-size:12px;color:var(--text-sub);font-weight:400}
+.rec-group-bachelor .rec-group-title{background:#eaf2ff;color:var(--primary-dark)}
+.rec-group-key .rec-group-title{background:#fff1f0;color:var(--danger)}
+.rec-group-d .rec-group-title{background:#f7f8fa;color:var(--text-sub)}
+.rec-group .grade{border:none;border-radius:0;margin:0;border-top:1px solid #f0f1f3}
+.rec-group .grade summary{background:#fff}
+.rec-card{margin-bottom:16px}
+.rec-card h4{font-size:15px;font-weight:700;margin-bottom:10px;color:var(--primary-dark)}
+.rec-card h5{font-size:14px;font-weight:700;margin:10px 0 6px}
+.rec-table{table-layout:fixed;width:100%;min-width:0}
+.rec-table th{background:#f7f8fa}
+.rec-table td{font-size:13px;overflow-wrap:break-word}
+/* 对比表（4.2/4.3）表头较长：允许换行完整显示，避免截断 */
+.rec-table.rec-adv th{white-space:normal;line-height:1.4;vertical-align:middle}
+/* 推荐汇总表列宽：表头不换行、列宽按比例分配（colgroup 在部分移动环境下失效，用 th 兜底） */
+.rec-table.rec-sum thead th{white-space:nowrap}
+.rec-table.rec-sum thead th:nth-child(1){width:22%}
+.rec-table.rec-sum thead th:nth-child(2){width:9%}
+.rec-table.rec-sum thead th:nth-child(3){width:16%}
+.rec-table.rec-sum thead th:nth-child(4){width:9%}
+.rec-table.rec-sum thead th:nth-child(5){width:9%}
+.rec-table.rec-sum thead th:nth-child(6){width:9%}
+.rec-table.rec-sum thead th:nth-child(7){width:9%}
+.rec-table.rec-sum thead th:nth-child(8){width:17%}
+.rec-table.rec-sum th small{display:block;font-size:11px;color:var(--text-sub);font-weight:400}
+.rec-table .c-rate{color:var(--primary);font-weight:700;white-space:nowrap}
+.rec-table.rec-sum th:nth-child(8),.rec-table.rec-sum td:nth-child(8){min-width:84px}
+/* 板块选择策略卡（4.2）：对比表转置为每板块一张卡 */
+.strategy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.strategy-card{border:1px solid var(--border);border-radius:10px;overflow:hidden;background:#fff;
+  box-shadow:var(--shadow-sm)}
+.strategy-card .sc-head{padding:9px 12px;font-size:14px;font-weight:800;background:#f0f5ff;
+  color:var(--primary-dark);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.strategy-card .sc-head small{font-size:12px;color:var(--text-sub);font-weight:400}
+.strategy-card .sc-row{display:flex;gap:8px;padding:8px 12px;border-top:1px solid #f0f1f3;
+  align-items:flex-start}
+.strategy-card .sc-row .sc-label{flex:0 0 76px;font-size:12px;color:var(--text-sub);font-weight:600;
+  padding-top:1px}
+.strategy-card .sc-row .sc-val{flex:1;font-size:13px;line-height:1.5;color:#1f2329;
+  overflow-wrap:break-word}
+.strategy-card.sc-empty{background:#fafbfc}
+.strategy-card.sc-empty .sc-head{background:#f7f8fa;color:var(--text-sub)}
+.iframe-wrap{width:100%}
+.site-frame{width:100%;border:0;display:block;height:600px;min-height:200px}
+/* 推荐档位摘要条 */
+.rec-summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.sum-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;
+  font-size:12px;background:#f2f4f7;color:var(--text-sub)}
+.sum-badge b{font-size:16px;line-height:1}
+.sum-badge.g-a{background:#e8f6ec;color:#15803d}
+.sum-badge.g-b{background:#eaf2ff;color:var(--primary-dark)}
+.sum-badge.g-c{background:#fff4e6;color:#b45309}
+.sum-badge.g-d{background:#f7f8fa;color:var(--text-sub)}
+.sum-ddl{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;
+  font-size:12px;background:#fff1f0;color:var(--danger);font-weight:600}
+.sum-ddl b{font-size:14px}
+/* 截止状态标签（见官方 / 招满即止） */
+.ddl-st{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;white-space:nowrap}
+.ddl-st.ddl-soa{background:#eef2ff;color:#4f46e5}
+.ddl-st.ddl-full{background:#fef3c7;color:#92400e}
+.rec-table .c-company,.rec-table .c-reason{white-space:normal}
+/* 推荐分档明细表：地点/截止溢出换行显示（不省略，完整可见） */
+.rec-table.rec-grid .c-loc{white-space:normal;overflow-wrap:break-word}
+.rec-table.rec-grid .c-ddl{white-space:normal;overflow-wrap:break-word;max-width:100%}
+.rec-table .row-total{background:#f5f9ff;font-weight:700}
+/* 紧迫截止提醒 */
+.dl-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.dl-card{border:1px solid var(--border);border-left:4px solid var(--warn);border-radius:8px;
+  padding:10px 12px;background:#fffdf6;box-shadow:var(--shadow-sm)}
+.dl-time{font-weight:800;color:var(--warn);font-size:14px}
+.dl-days{font-size:12px;color:var(--text-sub);font-weight:600}
+.dl-unit{font-weight:600;font-size:13.5px;margin-top:2px}
+.dl-jobs{font-size:12.5px;color:var(--text-sub);margin-top:2px}
+/* 分档折叠组 */
+details.grade{border:1px solid var(--border);border-radius:8px;margin-bottom:8px;overflow:hidden}
+details.grade summary{cursor:pointer;padding:10px 14px;background:#fafbfc;display:flex;align-items:center;gap:10px;
+  min-height:44px;list-style:none}
+details.grade summary::-webkit-details-marker{display:none}
+details.grade summary:hover{background:#f2f6ff}
+details.grade[open] summary{border-bottom:1px solid var(--border)}
+.g-badge{border-radius:6px;padding:2px 10px;color:#fff;font-size:12.5px;font-weight:700}
+.g-a{background:var(--big)} .g-b{background:var(--primary)}
+.g-c{background:var(--warn)} .g-d{background:#8c8c8c}
+.g-count{color:var(--text-sub);font-size:12.5px}
+.adv-block ul{padding-left:20px}
+.adv-block li{margin:3px 0}
+.rec-notes{background:#fafbfc}
+.rec-notes ul{padding-left:20px}
+.rec-notes li{font-size:12.8px;color:var(--text-sub);margin:3px 0}
+
+/* ===== 15. 说明 / 页脚 ===== */
+.notes-card{padding:18px}
+.notes-card ul{padding-left:20px}
+.notes-card li{margin:5px 0;font-size:13.8px;color:var(--text-sub)}
+footer{background:var(--card);border-top:1px solid var(--border);padding:18px;text-align:center;
+  font-size:12.5px;color:var(--text-sub)}
+footer b{color:var(--primary-dark)}
+.empty{background:var(--card);border:1px dashed var(--border);border-radius:var(--radius);padding:30px;
+  text-align:center;color:var(--text-sub)}
+
+/* =====================================================================
+   移动端（≤767px）
+   ===================================================================== */
+@media(max-width:767px){
+  /* ---- 顶栏 ---- */
+  .topbar{flex-wrap:nowrap;height:auto;padding:10px 14px}
+  .brand{font-size:16px;gap:6px;letter-spacing:0}
+  .brand .logo{width:24px;height:24px;border-radius:7px;font-size:13px;box-shadow:0 2px 5px rgba(22,119,255,.28)}
+  #nav{display:none!important}
+  #nav-toggle{display:none}
+  .nav-date{margin-left:auto;border-left:none;padding-left:0}
+
+  /* ---- 紧凑尺寸 ---- */
+  .kpi-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .kpi-card{padding:14px}
+  .kpi-num{font-size:28px}
+  .kpi-sub{font-size:11.5px}
+  .chart{height:260px}
+  .section>h2{font-size:19px}
+  .h2-desc{font-size:12px;margin:-2px 0 10px}
+  thead th{position:static}
+
+  /* ---- 移动端：筛选栏网格化（首页 4 下拉 2×2 / 每日页 3 下拉 3 列），触控目标统一加大 ---- */
+  .filter-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px;align-items:center}
+  .filter-bar .f{width:100%;min-width:0;min-height:42px}
+  .filter-bar .f-q{grid-column:1/-1}
+  .filter-bar .btn-ghost{min-height:42px;justify-self:start;padding:6px 18px}
+  .filter-bar .f-count{justify-self:end}
+  .fb-4{grid-template-columns:1fr 1fr}
+  .fb-3{grid-template-columns:1fr 1fr 1fr}
+  /* 分页：居中、加大触控 */
+  .pager{justify-content:center;gap:8px}
+  .pager .p-sel,.pager .pg-btn{min-height:40px}
+  .p-pages{min-width:46px;text-align:center}
+
+  /* ---- 小程序风格底部导航 ---- */
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:200;
+    display:flex;background:#fff;
+    border-top:1px solid var(--border);box-shadow:0 -2px 12px rgba(16,24,40,.06);
+    padding-bottom:env(safe-area-inset-bottom)}
+  .tabbar .tab{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;
+    padding:7px 0 5px;font-size:10.5px;line-height:1.2;color:var(--text-sub);text-decoration:none;
+    -webkit-tap-highlight-color:transparent;transition:color .15s}
+  .tabbar .tab svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;
+    stroke-linecap:round;stroke-linejoin:round}
+  .tabbar .tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .tabbar .tab.cur{color:var(--primary);font-weight:600}
+  .tabbar .tab.cur::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:24px;height:3px;border-radius:0 0 4px 4px;background:var(--grad-main)}
+  main{padding-bottom:70px}
+  footer{padding-bottom:78px}
+
+  /* ---- 移动端：列表重排为单列卡片（杜绝内容逐字竖排/截断） ---- */
+  .table-wrap{overflow:visible;background:transparent;border:none}
+  /* 岗位表块级化：杜绝 nowrap 长内容撑宽卡片，保证省略号生效 */
+  #jobs{display:block;width:100%;min-width:0}
+  .rec-table{table-layout:auto;width:100%;min-width:0}
+  #jobs colgroup,.rec-table colgroup{display:none}
+  #jobs thead,.rec-table thead{display:none!important}
+  #jobs thead th,#jobs tbody td{min-width:0!important}
+  /* 岗位表（字段多、卡片可超 10 行）：一行一个卡片；推荐等其他列表：一行一个卡片 */
+  #jobs tbody,.rec-table tbody{display:grid;grid-template-columns:1fr;gap:10px}
+  /* tr 用 grid 轨道承载 td：td 彻底脱离表格宽度算法，长内容不再撑宽卡片 */
+  #jobs tbody tr,.rec-table tbody tr{display:grid;grid-template-columns:1fr;width:auto;margin:0;
+    background:var(--card);border:1px solid var(--border);border-radius:12px;padding:4px 12px;
+    box-shadow:var(--shadow-sm)}
+  #jobs tbody tr.hide,.rec-table tbody tr.hide{display:none}
+  /* 岗位表卡：数据单行显示、行高一致、溢出省略号（标签列绝对定位） */
+  #jobs tbody td{display:block;position:relative;padding:4px 0 4px 68px;border:none;width:100%;
+    font-size:13px;line-height:1.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* 展开态：完整显示全部字段，允许换行（用户点展开查看完整信息） */
+  #jobs tbody tr.exp td{white-space:normal;overflow:visible;text-overflow:clip;
+    overflow-wrap:break-word;word-break:break-word}
+  #jobs tbody td::before{content:attr(data-label);position:absolute;left:0;top:4px;width:60px;
+    font-size:11.5px;color:var(--text-sub);font-weight:600;white-space:nowrap}
+  #jobs tbody td:not([data-label]){display:block;text-align:center;color:var(--text-sub);
+    padding:18px 12px;overflow:hidden}
+  /* 推荐表卡：内容允许折行（推荐理由需完整阅读） */
+  .rec-table tbody td{display:grid;grid-template-columns:60px minmax(0,1fr);
+    gap:0 8px;align-items:baseline;padding:4px 0;border:none;width:100%;font-size:13px}
+  .rec-table tbody td::before{content:attr(data-label);
+    font-size:11.5px;color:var(--text-sub);font-weight:600;white-space:nowrap}
+  .rec-table tbody td:not([data-label]){
+    display:block;text-align:center;color:var(--text-sub);padding:18px 12px}
+  .rec-table .c-reason,.rec-table .c-company{max-width:none;white-space:normal}
+  .rec-table tr.row-total{background:var(--card);border-left:4px solid var(--primary)}
+  .rec-table tr.row-total td{font-weight:700}
+  /* 岗位表行内链接：不换行、溢出省略，与行高对齐 */
+  #jobs tbody td a{display:inline-block;max-width:100%;vertical-align:top;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+  #jobs tbody td a.ana{display:inline-block;max-width:100%;vertical-align:top;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}
+  /* 岗位表内标签/徽章：去掉垂直 padding，与数据行保持等高 */
+  #jobs tbody td .tag,#jobs tbody td .days{padding-top:0;padding-bottom:0;vertical-align:baseline}
+  /* 推荐表行内链接：保留触控区（内容可折行） */
+  .rec-table tbody td a{display:inline-block;padding:4px 2px}
+  .rec-table tbody td a.ana{display:inline-block;padding:4px 8px}
+  /* 移动端卡片折叠「更多」：默认仅显示核心字段（到岗位名称），详情收起；展开按钮紧凑，不抬高卡片 */
+  #jobs tbody td.fold,.rec-table tbody td.fold{display:none}
+  #jobs tbody tr.exp td.fold{display:block}
+  .rec-table tbody tr.exp td.fold{display:grid}
+  #jobs tbody td.more-toggle,.rec-table tbody td.more-toggle{
+    display:block!important;text-align:center;padding:2px 0 4px!important;margin-top:2px;
+    font-size:12px;color:var(--primary)!important;font-weight:600;cursor:pointer;
+    border-top:1px dashed var(--border);-webkit-tap-highlight-color:transparent}
+  /* 适配分析页：表格去最小宽度，窄屏列内折行 */
+  .ana-article table{min-width:0}
+  .ana-article .ana-table td:first-child{white-space:normal}
+
+  /* ---- 例外：个性化建议表格（4.2 央国企 vs 大厂 / 4.3 简历技能）与推荐汇总表
+         移动端保持 PC 真表格形态（共用恢复规则，差异部分单独声明） ---- */
+  .wrap-adv{overflow-x:auto!important;-webkit-overflow-scrolling:touch;background:var(--card);
+    border:1px solid var(--border);border-radius:10px}
+  .rec-table.rec-adv,.rec-table.rec-sum{display:table;table-layout:fixed;width:100%;min-width:0}
+  .rec-table.rec-adv thead,.rec-table.rec-sum thead{display:table-header-group}
+  .rec-table.rec-adv tbody,.rec-table.rec-sum tbody{display:table-row-group;grid-template-columns:none;gap:0}
+  .rec-table.rec-adv tbody tr,.rec-table.rec-sum tbody tr{display:table-row;border:none;border-radius:0;
+    box-shadow:none;margin:0;padding:0;background:none;grid-template-columns:none;width:auto}
+  .rec-table.rec-adv tbody tr.hide,.rec-table.rec-sum tbody tr.hide{display:none}
+  .rec-table.rec-adv tbody td::before,.rec-table.rec-sum tbody td::before{content:none}
+  .rec-table.rec-adv tbody td a,.rec-table.rec-sum tbody td a{display:inline;padding:0}
+  /* rec-adv：内容型对照表（3 列，左维度列加宽，文本靠左） */
+  .rec-table.rec-adv tbody td{display:table-cell;width:auto;min-width:0;padding:8px 10px;
+    font-size:12.5px;line-height:1.55;vertical-align:top;text-align:left;overflow-wrap:break-word;
+    white-space:normal;border-bottom:1px solid var(--border);background:var(--card)}
+  .rec-table.rec-adv thead th{display:table-cell;padding:8px 10px;font-size:12.5px;line-height:1.4;
+    text-align:left;border-bottom:1px solid var(--border)}
+  .rec-table.rec-adv thead th:first-child,.rec-table.rec-adv tbody td:first-child{width:30%}
+  .rec-table.rec-adv tr.row-total td{font-weight:700;background:#f5f9ff}
+  /* rec-sum：数值汇总表（7 列，数值居中、紧凑） */
+  .rec-table.rec-sum tbody td{display:table-cell;width:auto;min-width:0;padding:8px 4px;
+    font-size:12px;line-height:1.4;vertical-align:middle;text-align:center;overflow-wrap:break-word;
+    white-space:normal;border-bottom:1px solid var(--border);background:var(--card)}
+  .rec-table.rec-sum thead th{display:table-cell;padding:8px 4px;font-size:12px;line-height:1.3;
+    text-align:center;border-bottom:1px solid var(--border)}
+  .rec-table.rec-sum thead th:first-child,.rec-table.rec-sum tbody td:first-child{width:30%;text-align:left}
+  .rec-table.rec-sum tr.row-total td{font-weight:700;background:#f5f9ff;border-top:1px solid var(--border)}
+
+  /* ---- 模块标题吸顶（随模块数据滚动，模块结束释放、下一模块接替固定） ---- */
+  .ana-sec h2,#overview>h2,#dates>h2,#charts>h2,#daily>h2,#recommend>h2{
+    position:sticky;top:48px;z-index:80;background:#fff;
+    border-bottom:1px solid var(--border);scroll-margin-top:56px}
+  /* 适配分析页模块标题 */
+  .ana-sec h2{margin:18px 0 0;padding:9px 14px;font-size:16px}
+  .ana-article h3{scroll-margin-top:56px}
+  /* 移动端锚点/翻页回顶：模块顶部补偿顶栏 48px + 间距，标题完整可见 */
+  #overview,#dates,#charts,#daily,#recommend,.ana-sec{scroll-margin-top:56px}
+  .ana-sec h2:first-of-type{margin-top:0}
+  /* 首页模块标题 */
+  #overview>h2,#dates>h2,#charts>h2,#daily>h2,#recommend>h2{
+    margin:6px 0 8px;padding:9px 12px;font-size:19px;
+    border-left:4px solid transparent;border-image:linear-gradient(180deg,#1677ff,#36cfc9) 1}
+}

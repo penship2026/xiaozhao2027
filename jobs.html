@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>岗位列表 · 2027届计算机校招信息站</title>
+<meta name="description" content="全部日期校招岗位列表：支持筛选与关键词搜索、分页显示，可独立更新">
+<link rel="stylesheet" href="./assets/site.css">
+</head>
+<body data-frame-id="frame-jobs">
+
+<header class="topbar">
+  <div class="brand"><span class="logo"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M16 5 L28 11 L16 17 L4 11 Z" fill="#fff"/><path d="M24 12 L24 18.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="24" cy="20" r="1.8" fill="#fff"/><path d="M9 14.5 L9 19.5 Q16 22.5 23 19.5 L23 14.5" fill="#fff" opacity="0.82"/></svg></span>岗位列表</div>
+  <nav id="nav">
+    <a href="index.html">返回首页</a>
+    <a href="#daily">岗位列表</a>
+  </nav>
+</header>
+
+<main>
+  <section id="daily" class="section">
+    <div class="filter-bar" id="filter-bar"></div>
+    <div class="table-wrap">
+      <table id="jobs">
+        <colgroup>
+          <col style="width:90px"><col style="width:70px"><col>
+          <col style="width:140px"><col style="width:132px"><col style="width:90px">
+          <col style="width:92px"><col style="width:96px"><col style="width:110px"><col style="width:96px">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>发布时间</th><th>板块</th><th>公司名称</th><th>岗位名称</th><th>方向</th>
+            <th>工作地点</th><th>学历要求</th><th>网申截止</th><th>信息来源</th><th>适配分析</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div id="pager" class="pager"></div>
+  </section>
+</main>
+
+<footer id="site-meta"></footer>
+
+<script src="./jobs-data.js"></script>
+<script>window.PAGE = { type: "jobs" };</script>
+<script src="./assets/site.js"></script>
+</body>
+</html>
