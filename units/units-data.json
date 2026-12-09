@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-09 17:02",
+ "updated": "2026-12-10 02:08",
  "stats": {
-  "units": 254,
-  "jobs": 493,
+  "units": 257,
+  "jobs": 497,
   "sectors": [
    [
     "央国企",
-    221
+    220
    ],
    [
     "大厂",
-    101
+    103
    ],
    [
     "外企",
@@ -18,21 +18,21 @@
    ],
    [
     "地方名企",
-    143
+    145
    ],
    [
     "其他",
-    2
+    3
    ]
   ],
   "units_by_sector": [
    [
     "央国企",
-    113
+    112
    ],
    [
     "大厂",
-    42
+    44
    ],
    [
     "外企",
@@ -40,11 +40,11 @@
    ],
    [
     "地方名企",
-    81
+    82
    ],
    [
     "其他",
-    1
+    2
    ]
   ]
  },
@@ -93,6 +93,103 @@
       "网申开始": "未明确"
      },
      "ana_html": "<section class=\"ana-sec\"><div class=\"jd-extra\"><strong>基础信息</strong>：校招 / 正式 / 本科及以上 / 计算机、软件工程、人工智能等相关专业 / 上海 / HC 未公开 / 截止未明确<br><strong>网申</strong>：https://hr-jobs.sensetime.com/edu（商汤校招官网 27 届校招频道，检索「Agent 开发工程师」或职位 ID A67439）</div>\n<h3 id=\"1.学历要求\">1. 学历要求</h3><div class=\"jd-extra\">- <strong>本科及以上，硬性</strong>。JD 原文「2027 届本科及以上学历，计算机、软件工程、人工智能等相关专业」。<br>- 与岗位一同样是本科明文，但<strong>要求条目更「轻」</strong>：只写「熟悉 Python、具备扎实编程基础、能独立完成模块开发与调试」，没有 K8s/高并发硬线，是<strong>本科最容易上手的商汤岗</strong>。<br>- 无院校、无 CET、无论文要求。</div>\n<h3 id=\"2.专业要求\">2. 专业要求</h3><div class=\"jd-extra\">- <strong>计算机、软件工程、人工智能等相关专业，硬性但宽</strong>（三个专业并列 + 「等相关」）。<br>- 交叉学科判定：网络工程、信息安全、数据科学、智能科学、电子信息（软件方向）、通信工程均可按「相关」归入；自动化/数学属<strong>推测/待确认</strong>。<br>- 该岗实际做「对话引擎 + 语音链路（ASR/LLM/TTS）」，<strong>有语音、NLP 课程或项目背景的非计算机专业反而占优</strong>。</div>\n<h3 id=\"3.关键技能关键词\">3. 关键技能关键词</h3><div class=\"table-wrap\"><table class=\"ana-table jd-ana\"><thead><tr><th>分析维度</th><th>结论</th></tr></thead><tbody><tr><td class=\"f-name\">必备（JD 明文）</td><td></td></tr><tr><td class=\"f-name\">加分（职责隐含，非明写要求）</td><td><br>- <strong>流式交互工程</strong>：工作流编排、流程节点跳转、上下文管理、工具调用、知识库检索（职责第 3 条）——本质上就是 LangGraph/Dify 那一套概念；<br>- <strong>实时链路调优</strong>：ASR/LLM/TTS 接入、响应延迟、用户打断处理（职责第 2、4 条）——懂 WebSocket/SSE 与流式输出是强加分；<br>- <strong>自动化测试与功能验证</strong>（职责第 5 条）。</td></tr><tr><td class=\"f-name\">深度侧写</td><td>这是「Agent 应用集成岗」，不要求你自己训模型，但要求<strong>能把 LLM/ASR/TTS 串成一条稳定可用的实时对话链路</strong>；面试大概率问「你怎么处理模型输出不稳定」「工具调用失败怎么兜底」。</td></tr><tr><td class=\"f-name\">未要求</td><td>Agent 框架源码级理解、微调、分布式——比岗位一的门槛低一档。</td></tr></tbody></table></div><div class=\"jd-extra\">  1. <strong>Python 熟练</strong>，能独立完成模块开发、代码调试、问题排查（「熟悉 Python，具备扎实的编程基础」）；<br>  2. <strong>HTTP、Git、Linux</strong> 等基础开发工具与技术（明确列出，说明要能自己跑起服务、看日志、切分支）；<br>  3. <strong>一定的后端开发基础</strong>（「具备一定的后端开发基础」）——即能写接口、连数据库/缓存，不是纯前端或纯算法；<br>  4. <strong>对 LLM、Agent 方向有技术理解和实际动手经验</strong>（「有浓厚兴趣，具备一定的技术理解和实际动手经验」）。</div>\n<h3 id=\"4.院校层次适配\">4. 院校层次适配</h3><div class=\"jd-extra\">- <strong>不限（未明确）</strong>。JD 无院校层级表述，无「重点院校优先」。<br>- 与岗位一相同的隐性现实：商汤简历池院校浓度高；但本岗「JD 门槛低 + 名额可能更宽」，是<strong>本科在商汤最现实的一枪</strong>。<br>- 判定：<strong>明文不限，相对岗位一更友好</strong>。</div>\n<h3 id=\"5.适合人群画像\">5. 适合人群画像</h3><div class=\"table-wrap\"><table class=\"ana-table jd-ana\"><thead><tr><th>分析维度</th><th>结论</th></tr></thead><tbody><tr><td class=\"f-name\">教育背景</td><td>2027 届本科，计算机/软件/人工智能；Python 是主力语言，理解 HTTP 与异步编程。</td></tr><tr><td class=\"f-name\">实践经历</td><td>有「对话式」项目最好（客服机器人、语音助手、RAG 问答）；有流式输出、打断处理、上下文截断这类细节处理经验是决定性加分；有 Agent 工具调用失败兜底的设计（重试/降级/规则兜底）。</td></tr><tr><td class=\"f-name\">软素质</td><td>JD 写「与算法、产品及其他研发团队协作，推动 Agent 技术能力在实际业务场景落地」——需要<strong>能把模糊需求拆成可执行模块</strong>，并在联调中推动别人。</td></tr></tbody></table></div>\n<h3 id=\"6.申请建议\">6. 申请建议</h3><div class=\"table-wrap\"><table class=\"ana-table jd-ana\"><thead><tr><th>分析维度</th><th>结论</th></tr></thead><tbody><tr><td class=\"f-name\">可弥补短板</td><td><br>- 没有 Agent 项目 → 两周内做一个「RAG + 工具调用 + 流式输出」的最小产品（如把公司/学校办事流程做成问答 Agent），部署上线并录一段演示；<br>- 不懂流式 → 先做 SSE 的 token 流式输出，再处理「用户中途打断」；<br>- 没碰过 ASR/TTS → 接一次开源 ASR（Whisper）与 TTS，跑通「语音进 → 文本 → LLM → 语音出」闭环，能讲清延迟花在哪。</td></tr><tr><td class=\"f-name\">风险提示</td><td></td></tr></tbody></table></div><div class=\"jd-extra\">- <strong>定级：冲刺（比岗位一更现实的一档）</strong>。理由：本科明文、无 K8s/高并发硬线、Python 单栈即可，是商汤两个本科岗里<strong>命中率更高的一个</strong>；但「有 Agent 实际动手经验」是硬要求，纯课程背景过不了。<br>  1. 岗位在上海，异地成本需自担（商汤校招一般不提供落户承诺，具体以 offer 为准，<strong>待确认</strong>）；<br>  2. 官网无发布日期与截止日，A67439 在第三方镜像标注 12-04 上架，属新开岗但无明确窗口；<br>  3. 「Agent 开发」在部分团队会退化为「Prompt 调参 + 数据标注」，面试时务必问清团队是做平台/引擎还是做场景交付。</div>\n<h3 id=\"7.分析依据（JD原文要点）\">7. 分析依据（JD 原文要点）</h3><div class=\"jd-extra\">- 岗位职责：「参与 Agent 平台的研发，基于 Python 开发对话引擎及相关功能模块，支持用户与 Agent 的实时交互。参与开发与集成，协助接入和调试 ASR、LLM、TTS 等模块，优化语音交互的响应速度与稳定性。参与 Agent 对话引擎建设，实现工作流编排、流程节点跳转、上下文管理、工具调用及知识库检索等核心能力。参与实时对话体验优化，结合通话录音、运行日志等定位问题，优化响应延迟、用户打断处理及对话流程控制等能力。参与网页端及电话场景的功能开发与联调，完善异常处理、自动化测试及功能验证，保障系统稳定运行。与算法、产品及其他研发团队协作，推动 Agent 技术能力在实际业务场景中的落地。」<br>- 岗位要求：「2027 届本科及以上学历，计算机、软件工程、人工智能等相关专业。熟悉 Python，具备扎实的编程基础，能够独立完成模块开发、代码调试及问题排查。了解 HTTP、Git、Linux 等基础开发工具与技术，具备一定的后端开发基础。对大语言模型、Agent 等技术方向有浓厚兴趣，具备一定的技术理解和实际动手经验。具备良好的逻辑思维和问题拆解能力，能够清晰描述自己参与的项目、负责的模块及遇到的问题和解决思路。具备较强的自主学习能力和团队协作意识，愿意持续探索 Agent 及实时交互相关技术。」<br>- 岗位页字段：「上海｜校招｜正式｜互联网 / 电子 / 网游｜职位 ID：A67439｜第三方镜像标注发布 2026-12-04」</div>\n</section>"
+    }
+   ]
+  },
+  {
+   "co": "字节跳动（北京字节跳动科技有限公司）",
+   "sector": "大厂",
+   "jobs": 1,
+   "latest": "2026-12-09",
+   "srcs": 1,
+   "url": "",
+   "overview": "",
+   "positions": [
+    {
+     "t": "后端研发工程师 - AI算力基础设施（职位ID A163391A）",
+     "dir": "算法/AI/大模型",
+     "loc": "北京、杭州、成都",
+     "edu": "本科及以上",
+     "pub": "2026-12-09",
+     "date": "2026-12-09",
+     "dl": "未明确（字节 2027 校招补录批次口径至 2026-12-20，待确认）",
+     "dlx": "",
+     "src": "字节跳动校园招聘官网 职位页 2026-12-09 核查 https://jobs.bytedance.com/campus/position/detail/7668238560618678533",
+     "su": "",
+     "ap": "analysis/2026-12-09/字节跳动.html",
+     "aa": "",
+     "extra": {},
+     "ana_html": ""
+    }
+   ]
+  },
+  {
+   "co": "小米集团（小米科技有限责任公司）",
+   "sector": "大厂",
+   "jobs": 1,
+   "latest": "2026-12-09",
+   "srcs": 1,
+   "url": "",
+   "overview": "",
+   "positions": [
+    {
+     "t": "大模型推理优化工程师（算法类）",
+     "dir": "算法/AI/大模型",
+     "loc": "北京（海淀区）",
+     "edu": "本科及以上",
+     "pub": "2026-12-09",
+     "date": "2026-12-09",
+     "dl": "2027-06 底（官方计划页口径；多份高校转载写 2026-12-31，待确认）",
+     "dlx": "",
+     "src": "小米集团校园招聘官网 职位页 https://xiaomi.jobs.f.mioffice.cn/campus/position/detail/7677560508526725414 ＋ 计划页 https://hr.xiaomi.com/website/campus-notice.html#id=13",
+     "su": "",
+     "ap": "analysis/2026-12-09/小米集团.html",
+     "aa": "",
+     "extra": {},
+     "ana_html": ""
+    }
+   ]
+  },
+  {
+   "co": "沐瞳科技（上海沐瞳科技有限公司）",
+   "sector": "其他",
+   "jobs": 2,
+   "latest": "2026-12-09",
+   "srcs": 2,
+   "url": "",
+   "overview": "",
+   "positions": [
+    {
+     "t": "【2027届秋招】C++服务器开发工程师（MOBA）",
+     "dir": "后端开发",
+     "loc": "上海",
+     "edu": "本科及以上",
+     "pub": "2026-12-09",
+     "date": "2026-12-09",
+     "dl": "招满即止（未明确）",
+     "dlx": "",
+     "src": "沐瞳科技校园招聘官网 职位页 https://moonton.jobs.feishu.cn/campus/position/7675314509786958107/detail ＋ 中国地质大学就业网 2026-11-16 公告 https://jiuye.cugb.edu.cn/Zhaopin/xiaozhao.html?id=b607bea2-8311-2a14-cd78-c09a9557eab1&type=1",
+     "su": "",
+     "ap": "analysis/2026-12-09/沐瞳科技.html",
+     "aa": "",
+     "extra": {},
+     "ana_html": ""
+    },
+    {
+     "t": "【2027届秋招】后端开发工程师（AI向/数据平台）",
+     "dir": "算法/AI/大模型",
+     "loc": "上海",
+     "edu": "本科及以上",
+     "pub": "2026-12-09",
+     "date": "2026-12-09",
+     "dl": "招满即止（未明确）",
+     "dlx": "",
+     "src": "沐瞳科技校园招聘官网 职位页 https://moonton.jobs.feishu.cn/campus/position/7673023051731503402/detail ＋ 同上中国地质大学就业网 2026-11-16 公告",
+     "su": "",
+     "ap": "analysis/2026-12-09/沐瞳科技.html",
+     "aa": "",
+     "extra": {},
+     "ana_html": ""
     }
    ]
   },
@@ -6540,6 +6637,33 @@
    ]
   },
   {
+   "co": "泰康科技（泰康科技有限公司）",
+   "sector": "其他",
+   "jobs": 1,
+   "latest": "2026-09-07",
+   "srcs": 1,
+   "url": "",
+   "overview": "",
+   "positions": [
+    {
+     "t": "泰康科技运营-智能体研发岗（J88980）",
+     "dir": "算法/AI/大模型",
+     "loc": "北京（昌平区）、武汉",
+     "edu": "本科及以上",
+     "pub": "2026-09-07",
+     "date": "2026-12-09",
+     "dl": "未明确（招满即止，待确认）",
+     "dlx": "",
+     "src": "泰康招聘官网 职位页（J88980）https://jobtaikang.zhiye.com/custom/gddetail?hideAll=1&jc=2&jobAdId=8e58c578-3828-4e5c-933a-86b0dacdec89 ＋ 北京大学就业信息网 2026-12-09 公告 https://scc.pku.edu.cn/frontpage/pku/html/recruitmentinfoForm.html?positionDetailId=e2b3d72b7bc345cabb800f9a28110b74",
+     "su": "",
+     "ap": "analysis/2026-12-09/泰康科技.html",
+     "aa": "",
+     "extra": {},
+     "ana_html": ""
+    }
+   ]
+  },
+  {
    "co": "中国电信",
    "sector": "央国企",
    "jobs": 2,
@@ -8052,7 +8176,7 @@
   },
   {
    "co": "浙江大华技术股份有限公司",
-   "sector": "其他",
+   "sector": "地方名企",
    "jobs": 2,
    "latest": "2026-09-02",
    "srcs": 2,
@@ -8068,14 +8192,12 @@
      "date": "2026-12-06",
      "dl": "2026-12-30 23:59（川大渠道页岗位有效期；官网未写截止）",
      "dlx": "",
-     "src": "四川大学就业指导中心岗位页 2026-09-02 https://jy.scu.edu.cn/index/index/jobfaircorporationinfo.html?data=MDAwMDAwMDAwMJG6n3_Ed6imi4qQtMOeeZuK0dSmyGHRp7ugzc-GnZ2skMx9ZMN4gtKLipCwxKF0lZC5sq-0gqJv ＋ 大华股份 2027 届秋招简章（浙外 2026-11-18 转载）http://jy.zisu.edu.cn/campus/view/id/1138474",
+     "src": "四川大学就业指导中心岗位页 2026-09-02；大华股份 2027 届秋招简章（浙外 2026-11-18 转载）",
      "su": "",
      "ap": "analysis/2026-12-06/浙江大华技术股份有限公司.html",
-     "aa": "岗位二：【研发中心】2027届嵌入式软件工程师（浙江杭州／全国）",
-     "extra": {
-      "网申开始": "2026-08-26（2027 届秋招启动）"
-     },
-     "ana_html": "<section class=\"ana-sec\">\n<h3 id=\"1.学历要求\">1. 学历要求</h3><div class=\"jd-extra\">- <strong>硬性门槛：本科及以上</strong>。JD 原文「1、本科及以上学历，计算机、电子信息、软件工程、自动化等相关专业」。<br>- 渠道页「人数：不定」「薪资：未设置」，即无名额与薪资公开信息。</div>\n<h3 id=\"2.专业要求\">2. 专业要求</h3><div class=\"table-wrap\"><table class=\"ana-table jd-ana\"><thead><tr><th>分析维度</th><th>结论</th></tr></thead><tbody><tr><td class=\"f-name\">明确要求</td><td>计算机、电子信息、软件工程、自动化等相关专业。</td></tr></tbody></table></div><div class=\"jd-extra\">- 交叉学科判定：通信工程、物联网工程、测控技术与仪器、电气工程（偏嵌入式方向）均可归入「相关专业」；数学／物理若无嵌入式项目，专业不占优但不会一刀切（JD 用「等相关专业」）。<br>- 专业面比图像工程师宽得多，是研发中心里对「计算机大类」最友好的入口之一。</div>\n<h3 id=\"3.关键技能关键词\">3. 关键技能关键词</h3><div class=\"table-wrap\"><table class=\"ana-table jd-ana\"><thead><tr><th>分析维度</th><th>结论</th></tr></thead><tbody><tr><td class=\"f-name\">必备（JD 明写）</td><td>C/C++；操作系统原理；<strong>Linux 编程与调试</strong>；计算机系统基础。</td></tr><tr><td class=\"f-name\">必备（JD 新增的软性硬要求）</td><td><strong>AI 协作能力</strong>——「能高效运用 AI 编程助手完成代码生成、重构与评审，具备对 AI 产出结果的判断力与调优能力」。</td></tr><tr><td class=\"f-name\">加分（JD 明写）</td><td>竞赛获奖、国际期刊论文、实际项目经验；<strong>AI 驱动研发实践或智能体应用经验</strong>。</td></tr><tr><td class=\"f-name\">深度要求</td><td>C/C++ 与 Linux 调试要到能定位段错误、内存泄漏、性能瓶颈的程度；AI 部分不要求训练模型，要求「会用、会判断、会调优」。</td></tr></tbody></table></div>\n<h3 id=\"4.院校层次适配\">4. 院校层次适配</h3><div class=\"jd-extra\">- <strong>不限（未明确）</strong>。JD 无院校表述，渠道页「专业：不限」。<br>- 研发中心主航道岗位在简历量大的情况下会有院校筛选，但 JD 层面未设硬门槛（推测）。</div>\n<h3 id=\"5.适合人群画像\">5. 适合人群画像</h3><div class=\"table-wrap\"><table class=\"ana-table jd-ana\"><thead><tr><th>分析维度</th><th>结论</th></tr></thead><tbody><tr><td class=\"f-name\">教育背景</td><td>计算机／电子信息／软件工程／自动化本科或硕士，应届。</td></tr><tr><td class=\"f-name\">实践经历</td><td>电赛、机器人比赛、嵌入式课程设计、开源项目提交；有「用 AI 助手把某个模块重构／补测试」的具体案例。</td></tr><tr><td class=\"f-name\">软素质</td><td>愿意做底层与硬件打交道的工作（不是纯业务开发）；能接受「全国」工作地点分配；对代码质量与测试覆盖有洁癖。</td></tr></tbody></table></div>\n<h3 id=\"6.申请建议\">6. 申请建议</h3><div class=\"table-wrap\"><table class=\"ana-table jd-ana\"><thead><tr><th>分析维度</th><th>结论</th></tr></thead><tbody><tr><td class=\"f-name\">判定理由</td><td>三条硬要求（C/C++、Linux 调试、计算机系统基础）覆盖大多数计算机本科生的课程体系，剩下的差距在「有没有真在 Linux 上写过并调过东西」。</td></tr><tr><td class=\"f-name\">可弥补短板</td><td>把课程设计升级成可讲的项目——比如在 Linux 上写一个多线程视频转发服务，用 gdb 复现并修一个内存泄漏，用 perf 找一处热点优化，最后写清楚「AI 助手生成了哪部分代码、我怎么 review 与修正」，正好对上 JD 的原话。</td></tr><tr><td class=\"f-name\">风险提示</td><td>工作地点写「全国」，实际可能被分到省区做现场支持而非杭州总部研发；渠道页有效期 2026-12-30，官网未写截止，属滚动在招，岗位随时可能关闭。</td></tr></tbody></table></div><div class=\"jd-extra\">- <strong>定级：匹配</strong>。本科可投、专业面宽、技能要求明确，是本日最值得本科主投的一条。</div>\n<h3 id=\"7.分析依据\">7. 分析依据</h3><div class=\"jd-extra\">- 学历与专业：「1、本科及以上学历，计算机、电子信息、软件工程、自动化等相关专业」。<br>- 技能：「2、热爱编程，基础扎实，熟悉 C/C++ 语言，对操作系统原理、Linux 编程与调试、计算机系统等有一定了解」。<br>- AI 协作：「3、具备良好的工程思维与 AI 协作能力，能高效运用 AI 编程助手完成代码生成、重构与评审，具备对 AI 产出结果的判断力与调优能力」。<br>- 加分与职责：「参加竞赛获奖者、国际期刊发表论文者、有实际项目经验者优先；有 AI 驱动研发实践或智能体应用经验者优先」「负责软件的设计、编码、调试及技术文档撰写，践行 AI 辅助开发模式」。</div>\n</section>"
+     "aa": "",
+     "extra": {},
+     "ana_html": ""
     },
     {
      "t": "【研发中心】2027届图像工程师（J24530）",
@@ -8086,14 +8208,12 @@
      "date": "2026-12-06",
      "dl": "未明确（校招官网 127 职位持续在招；川大渠道页岗位有效期 2026-12-30）",
      "dlx": "",
-     "src": "大华股份校招官网岗位页 J24530 https://dahua1.zhiye.com/campus/jobs ＋ 大华招聘官网职位列表 127 条 https://job.dahuatech.com/#/CampusPosition?id=11&keyword",
+     "src": "大华股份校招官网岗位页 J24530；大华招聘官网职位列表 127 条",
      "su": "",
      "ap": "analysis/2026-12-06/浙江大华技术股份有限公司.html",
-     "aa": "岗位一：【研发中心】2027届图像工程师（J24530）（浙江杭州）",
-     "extra": {
-      "网申开始": "2026-08-26"
-     },
-     "ana_html": "<section class=\"ana-sec\">\n<h3 id=\"1.学历要求\">1. 学历要求</h3><div class=\"jd-extra\">- <strong>硬性门槛：本科及以上</strong>。JD 原文「任职要求 1、本科及以上学历」，与同批「硬件工程师」「结构工程师」一致，均为本科起。<br>- 无「硕士优先」表述，也未写博士专项，本科与硕士同池。</div>\n<h3 id=\"2.专业要求\">2. 专业要求</h3><div class=\"table-wrap\"><table class=\"ana-table jd-ana\"><thead><tr><th>分析维度</th><th>结论</th></tr></thead><tbody><tr><td class=\"f-name\">明确方向</td><td>模式识别、图像处理、机器视觉专业或<strong>相关研究方向</strong>——注意这里卡的是「研究方向」而非仅专业名称。</td></tr></tbody></table></div><div class=\"jd-extra\">- 交叉学科判定：光学工程、信号与信息处理、计算摄影、生物医学工程（医学影像方向）若课程与项目落在图像处理／ISP／3A 上，可归入「相关研究方向」；纯软件工程无图像项目者，属于专业名称擦边但方向不匹配，通过率低。<br>- 与同公司「华感科技-图像算法工程师」（红外／可见光算法）不同：本条属研发中心主航道相机产品线，做的是 3A 与 ISP 全链路，不是纯算法研究。</div>\n<h3 id=\"3.关键技能关键词\">3. 关键技能关键词</h3><div class=\"table-wrap\"><table class=\"ana-table jd-ana\"><thead><tr><th>分析维度</th><th>结论</th></tr></thead><tbody><tr><td class=\"f-name\">必备（JD 明写）</td><td>C/C++；<strong>嵌入式软件开发</strong>；<strong>Linux 操作系统下软件开发经验</strong>；熟悉视频采集、编码方案。</td></tr><tr><td class=\"f-name\">加分（JD 未写但业务需要）</td><td>海思／安霸／联咏等 ISP 平台调试经验；OpenCV、色彩科学、HDR／宽动态；Python 做数据分析与自动化；相机模组厂或手机／安防影像团队实习。</td></tr><tr><td class=\"f-name\">深度要求</td><td>C/C++ 与 Linux 是「要能独立调试」的工程级要求，不是了解级；ISP 与 3A 允许入职后学，但必须有图像处理理论基础支撑。</td></tr></tbody></table></div>\n<h3 id=\"4.院校层次适配\">4. 院校层次适配</h3><div class=\"jd-extra\">- <strong>不限（未明确）</strong>。JD 无 985/211/双一流表述，也未写「重点院校优先」。<br>- 实际筛选中，图像／ISP 方向对「实验室方向对口」的权重高于学校牌子——做过相机、手机影像、车载视觉课题的双非硕士反而比无相关项目的 985 更容易过简历（推测）。</div>\n<h3 id=\"5.适合人群画像\">5. 适合人群画像</h3><div class=\"table-wrap\"><table class=\"ana-table jd-ana\"><thead><tr><th>分析维度</th><th>结论</th></tr></thead><tbody><tr><td class=\"f-name\">教育背景</td><td>本科或硕士，模式识别／图像处理／机器视觉／光学工程／信号与信息处理方向，有图像处理课程与项目。</td></tr><tr><td class=\"f-name\">实践经历</td><td>相机／摄像头模组调试、手机影像 tuning、车载环视、安防摄像机项目；或有图像质量客观指标（PSNR/SSIM/噪声/色彩偏差）评测脚本经验。</td></tr><tr><td class=\"f-name\">软素质</td><td>能接受「调图像」这类需要大量对比实验与耐心复盘的活；跨部门对接算法、硬件、测试、产品；对画质有审美判断。</td></tr></tbody></table></div>\n<h3 id=\"6.申请建议\">6. 申请建议</h3><div class=\"table-wrap\"><table class=\"ana-table jd-ana\"><thead><tr><th>分析维度</th><th>结论</th></tr></thead><tbody><tr><td class=\"f-name\">判定理由</td><td>硬门槛只有本科 + 图像相关研究方向；真正的门槛是「C/C++ + 嵌入式 Linux + 图像」三者同时具备，这恰好是安防影像岗的稀缺组合。</td></tr><tr><td class=\"f-name\">可弥补短板</td><td>两周内做一个可展示的 ISP／3A 小项目——用开源 RAW 数据跑一遍去噪、去马赛克、AWB，输出前后对比图与客观指标；或在树莓派／RK3588 上做一路摄像头采集 + 编码 + 推流，证明嵌入式视频链路能力。</td></tr><tr><td class=\"f-name\">风险提示</td><td>JD 列了 8 条职责（3A、场景自适应、IQ 评价系统、ISP 芯片评估、3A 框架设计、AI ISP 调试、项目管理、自动化测试），说明该岗是「图像全流程工程师」而非单一算法岗，实际工作会夹杂大量调试与测试；另外大华 127 职位为在招池，岗位可能随时下线。</td></tr></tbody></table></div><div class=\"jd-extra\">- <strong>定级：匹配偏冲刺</strong>。本科可投、方向卡得明确，是本日技术含量最高的一条，但方向不对口时简历很难过。</div>\n<h3 id=\"7.分析依据\">7. 分析依据</h3><div class=\"jd-extra\">- 学历与专业：「1、本科及以上学历；2、模式识别，图像处理，机器视觉专业或相关研究方向」。<br>- 技能：「熟悉 C/C++ 以及嵌入式软件开发，具有 Linux 操作系统下软件开发经验，熟悉视频采集、编码方案」。<br>- 职责要点：「负责相机的 3A 算法开发、优化、调试」「负责传统和 AI 的 ISP pipeline 调试及优化」「负责图像质量评价系统的设计、开发、产品化」「负责图像自动化测试开发」。</div>\n</section>"
+     "aa": "",
+     "extra": {},
+     "ana_html": ""
     }
    ]
   },
@@ -8172,33 +8292,6 @@
      "src": "外企秋招岗位清单（抖音）",
      "su": "https://www.iesdouyin.com/share/video/7682055569394312174",
      "ap": "https://my.feishu.cn/docx/AoZFdEY4CoKotoxe8WXcB8HjncX",
-     "aa": "",
-     "extra": {},
-     "ana_html": ""
-    }
-   ]
-  },
-  {
-   "co": "中国—东盟信息港股份有限公司",
-   "sector": "央国企",
-   "jobs": 1,
-   "latest": "2026-08-31",
-   "srcs": 1,
-   "url": "",
-   "overview": "",
-   "positions": [
-    {
-     "t": "2027届研发培训生（东信之星）",
-     "dir": "其他",
-     "loc": "广西南宁／广东深圳",
-     "edu": "本科及以上",
-     "pub": "2026-08-31",
-     "date": "2026-12-06",
-     "dl": "未明确（招满即止）",
-     "dlx": "",
-     "src": "中国东信校招官网岗位页（6 人）http://campus.caih.com/m/campus_apply/caih/6773/#/job/bd7cac3b-44bc-4e66-aaa2-3460f231b254 ＋ 北理就业网 2026-08-31 http://career.bit.edu.cn/frontpage/bit/html/recruitmentinfoForm.html?positionDetailId=798da92c5c104ae68900b5428f739dd3 ＋ 中科大就业网 2026-09-02 http://www.job.ustc.edu.cn/Recruitment/info.aspx?itemid=54983",
-     "su": "",
-     "ap": "analysis/2026-12-06/中国—东盟信息港股份有限公司.html",
      "aa": "",
      "extra": {},
      "ana_html": ""
