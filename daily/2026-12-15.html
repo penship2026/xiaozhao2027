@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日汇总 · 2027届计算机校招信息站</title>
+<meta name="description" content="每日校园招聘信息独立页面：当日岗位汇总、可视化看板与推荐说明">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/echarts.min.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><a href="../index.html" style="color:inherit"><span class="logo"><svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M16 5 L28 11 L16 17 L4 11 Z" fill="#fff"/><path d="M24 12 L24 18.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="24" cy="20" r="1.8" fill="#fff"/><path d="M9 14.5 L9 19.5 Q16 22.5 23 19.5 L23 14.5" fill="#fff" opacity="0.82"/></svg></span>2027届计算机校招信息站</a></div>
+  <nav id="nav">
+    <a href="#overview">数据概览</a>
+    <a href="#charts">可视化</a>
+    <a href="#daily">岗位明细</a>
+    <a href="#recommend">推荐说明</a>
+    <a href="../index.html" class="cur">返回总览</a>
+    <span class="nav-date">
+      <select id="date-select" aria-label="切换每日汇总">
+      </select>
+    </span>
+  </nav>
+  <button id="nav-toggle" type="button" aria-label="菜单">☰</button>
+</header>
+
+<main>
+
+  <!-- 当日概览 -->
+  <section id="overview" class="section">
+    <h2><span class="page-date"></span> · 当日数据概览</h2><p class="h2-desc">该日期完整版 / 增量岗位汇总</p>
+    <div id="kpi" class="kpi-grid"></div>
+  </section>
+
+  <div id="empty-banner"></div>
+
+  <!-- 当日可视化 -->
+  <section id="charts" class="section">
+    <h2><span class="page-date"></span> · 可视化看板</h2><p class="h2-desc">数据来自当每日汇总文件，图表由 ECharts 渲染</p>
+    <div class="chart-grid">
+
+      <div class="chart-card">
+        <div class="chart-title">技术方向分布</div>
+        <div class="chart-sub">按 10 个技术方向统计当日岗位数</div>
+        <div id="chart-dir" class="chart"></div>
+        <div id="chart-dir-fb" class="chart-fallback"></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-title">板块占比</div>
+        <div class="chart-sub">按板块统计岗位占比：央国企 / 大厂 / 外企 / 地方名企 / 其他</div>
+        <div id="chart-sector" class="chart"></div>
+        <div id="chart-sector-fb" class="chart-fallback"></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-title">学历要求分布</div>
+        <div class="chart-sub">依据各岗位 JD / 适配分析口径</div>
+        <div id="chart-edu" class="chart"></div>
+        <div id="chart-edu-fb" class="chart-fallback"></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-title">网申截止紧迫度</div>
+        <div class="chart-sub">按打开网页当天动态计算剩余天数</div>
+        <div id="chart-ddl" class="chart"></div>
+        <div id="chart-ddl-fb" class="chart-fallback"></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-title">热门工作城市 Top10</div>
+        <div class="chart-sub">按当日岗位工作地点提及次数统计</div>
+        <div id="chart-city" class="chart"></div>
+        <div id="chart-city-fb" class="chart-fallback"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 当日岗位明细 -->
+  <section id="daily" class="section">
+    <h2><span class="page-date"></span> · 岗位明细</h2><p class="h2-desc">支持筛选与关键词搜索；行内链接可直达投递页 / 来源 / 适配分析</p>
+    <div class="filter-bar fb-3" id="filter-bar"></div>
+    <div class="table-wrap">
+      <table id="jobs">
+        <colgroup>
+          <col style="width:90px"><col style="width:70px"><col>
+          <col style="width:140px"><col style="width:132px"><col style="width:90px">
+          <col style="width:92px"><col style="width:96px"><col style="width:110px"><col style="width:96px">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>发布时间</th><th>板块</th><th>公司名称</th><th>岗位名称</th><th>方向</th>
+            <th>工作地点</th><th>学历要求</th><th>网申截止</th><th>信息来源</th><th>适配分析</th>
+          </tr>
+        </thead>
+        <tbody id="jobs-body"></tbody>
+      </table>
+    </div>
+    <div id="pager" class="pager"></div>
+  </section>
+
+  <!-- 当日本科推荐 -->
+  <section id="recommend" class="section">
+    <h2><span class="page-date"></span> · 推荐说明</h2><p class="h2-desc">面向全国本科院校 · 分「重点院校 / 本科」两档推荐</p>
+    <div class="rec-banner">
+      <div class="rec-info">
+        <div class="ri-item ri-full"><div class="ri-tag">服务对象</div><div class="ri-txt">全国本科院校计算机 / 软件类专业应届生（2027 届），推荐数据随上游汇总与适配分析每日更新</div></div>
+        <div class="ri-item ri-half"><div class="ri-tag">本科推荐</div><div class="ri-txt">院校不限、本科可投，投递确定性最高</div></div>
+        <div class="ri-item ri-half"><div class="ri-tag">重点院校推荐</div><div class="ri-txt">偏好硕博 / 双一流或竞争激烈，重点院校背景机会更大</div></div>
+        <div class="ri-item ri-a"><div class="ri-tag">A 强烈推荐</div><div class="ri-txt">本科可投 + 院校不限 + 专业对口</div></div>
+        <div class="ri-item ri-b"><div class="ri-tag">B 推荐（匹配）</div><div class="ri-txt">本科可投，方向偏底层或竞争激烈</div></div>
+        <div class="ri-item ri-c"><div class="ri-tag">C 冲刺</div><div class="ri-txt">偏好硕博 / 竞争极激烈</div></div>
+        <div class="ri-item ri-d"><div class="ri-tag">D 不推荐</div><div class="ri-txt">学历或专业不匹配，了解行情即可</div></div>
+      </div>
+    </div>
+    <div id="rec-root"></div>
+  </section>
+
+</main>
+
+<footer id="site-meta"></footer>
+
+<script src="../data.js"></script>
+<script src="../jobs-data.js"></script>
+<script src="../rec-data.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
