@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-17 02:07",
+ "updated": "2026-12-17 14:00",
  "stats": {
-  "units": 275,
-  "jobs": 533,
+  "units": 276,
+  "jobs": 534,
   "sectors": [
    [
     "央国企",
-    223
+    224
    ],
    [
     "大厂",
@@ -24,7 +24,7 @@
   "units_by_sector": [
    [
     "央国企",
-    114
+    115
    ],
    [
     "大厂",
@@ -62,6 +62,33 @@
      "src": "应届生求职网（源：上海交通大学）",
      "su": "",
      "ap": "https://my.feishu.cn/docx/LWHsdO26RoNBzVxkpElcfYJtnAf",
+     "aa": "",
+     "extra": {},
+     "ana_html": ""
+    }
+   ]
+  },
+  {
+   "co": "中国证券业协会（新增单位·央国企）",
+   "sector": "央国企",
+   "jobs": 1,
+   "latest": "2026-12-16",
+   "srcs": 1,
+   "url": "",
+   "overview": "",
+   "positions": [
+    {
+     "t": "信息技术类—网络安全岗（1人）",
+     "dir": "信息安全",
+     "loc": "北京",
+     "edu": "本科及以上",
+     "pub": "2026-12-16",
+     "date": "2026-12-17",
+     "dl": "2027-01-03",
+     "dlx": "",
+     "src": "中国证券业协会官网／中证网（12-16 12:37 发布）",
+     "su": "",
+     "ap": "https://my.feishu.cn/docx/RuK0dyouuoeb4mxQ5oBc9AemnOe",
      "aa": "",
      "extra": {},
      "ana_html": ""
